@@ -16,8 +16,8 @@ impl Solution {
             ans.push('1');
             ans.append(&mut dup);
 
-            if ans.len() > k as usize {
-                return ans[k as usize];
+            if ans.len() >= k as usize {
+                break;
             }
         }
 

@@ -43,14 +43,12 @@ mod tests {
     use super::*;
     #[test]
     pub fn test_find_different_binary_string() {
-        assert_eq!(
-            Solution::find_different_binary_string(vec![
-                "111".to_string(),
-                "011".to_string(),
-                "001".to_string()
-            ]),
-            "110"
-        );
+        let nums = vec!["111".to_string(), "011".to_string(), "001".to_string()];
+        let result = Solution::find_different_binary_string(nums.clone());
+        assert_eq!(result.len(), nums[0].len());
+        assert!(result.bytes().all(|bit| matches!(bit, b'0' | b'1')));
+        assert!(!nums.contains(&result));
+
         assert_eq!(
             Solution::find_different_binary_string(vec!["1".to_string()]),
             "0"
