@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+#[allow(unused)]
 struct Robot {
     moved: bool,
     idx: usize,
@@ -8,6 +9,7 @@ struct Robot {
     to_dir: HashMap<i32, String>,
 }
 
+#[allow(unused)]
 impl Robot {
     fn new(width: i32, height: i32) -> Self {
         let mut pos = Vec::new();
@@ -52,7 +54,7 @@ impl Robot {
     }
     
     fn get_pos(&self) -> Vec<i32> {
-        vec![self.pos[self.idx].0, self.pos[self.idx].1]
+        return vec![self.pos[self.idx].0, self.pos[self.idx].1];
     }
     
     fn get_dir(&self) -> String {
