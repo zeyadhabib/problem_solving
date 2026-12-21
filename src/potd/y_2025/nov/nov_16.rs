@@ -1,5 +1,3 @@
-use std::i32;
-
 use crate::Solution;
 
 impl Solution {
@@ -10,7 +8,7 @@ impl Solution {
         };
         s.char_indices()
             .skip(st)
-            .fold((st, 0 as i64), |(mut st, mut ans), (fin, ch)| {
+            .fold((st, 0_i64), |(mut st, mut ans), (fin, ch)| {
                 if ch == '0' || fin == s.len() - 1 {
                     let n = (ch == '1') as i64 + (fin - st) as i64;
                     ans += (n * (n + 1) / 2).rem_euclid(1e9 as i64 + 7);

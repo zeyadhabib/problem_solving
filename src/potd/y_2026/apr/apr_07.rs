@@ -54,7 +54,7 @@ impl Robot {
     }
     
     fn get_pos(&self) -> Vec<i32> {
-        return vec![self.pos[self.idx].0, self.pos[self.idx].1];
+        vec![self.pos[self.idx].0, self.pos[self.idx].1]
     }
     
     fn get_dir(&self) -> String {

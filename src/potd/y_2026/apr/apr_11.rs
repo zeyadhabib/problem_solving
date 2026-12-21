@@ -1,6 +1,6 @@
 use crate::Solution;
 
-use std::{collections::HashMap, i32};
+use std::collections::HashMap;
 
 impl Solution {
     pub fn minimum_distance(nums: Vec<i32>) -> i32 {

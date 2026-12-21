@@ -74,7 +74,7 @@ impl Solution {
     }
 
     pub fn max_energy_boost(energy_drink_a: Vec<i32>, energy_drink_b: Vec<i32>) -> i64 {
-        let mut memory = vec![vec![-1 as i64; 2]; energy_drink_a.len()];
+        let mut memory = vec![vec![-1_i64; 2]; energy_drink_a.len()];
         max(
             Self::solve_3(&energy_drink_a, &energy_drink_b, &mut memory, 0, false),
             Self::solve_3(&energy_drink_a, &energy_drink_b, &mut memory, 0, true),

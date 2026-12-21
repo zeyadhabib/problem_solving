@@ -45,14 +45,12 @@ impl Solution {
         let n = grid.len();
         let mut ans = 0;
 
-        for row in 0..n {
-            let mut equal = vec![true; n];
-            for i in 0..n {
-                for col in 0..n {
-                    equal[col] = equal[col] && (grid[row][i] == grid[i][col]);
+        for row in &grid {
+            for col in 0..n {
+                if row.iter().eq(grid.iter().map(|other| &other[col])) {
+                    ans += 1;
                 }
             }
-            ans += equal.iter().fold(0, |sum, r#match| sum + (*r#match as i32));
         }
 
         ans

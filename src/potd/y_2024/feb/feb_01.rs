@@ -29,11 +29,11 @@ impl Solution {
         let mut ans = Vec::<Vec<i32>>::new();
         nums.sort();
 
-        if nums.len() %  3 != 0 {
+        if !nums.len().is_multiple_of(3) {
             return Vec::<Vec<i32>>::new();
         }
 
-        for i in (2..n as usize).step_by(3) {
+        for i in (2..n).step_by(3) {
             if nums[i] - nums[i - 2] <= k {
                 ans.push(nums[(i - 2)..=i].to_vec());
             } else {
@@ -41,6 +41,6 @@ impl Solution {
             }
         }
 
-        return ans;
+        ans
     }
 }

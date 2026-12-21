@@ -18,8 +18,8 @@ impl Solution {
 
 impl Solution {
     pub fn find_duplicate(nums: Vec<i32>) -> i32 {
-        let mut ans = 0 as i32;
-        let mut st = 0 as i32;
+        let mut ans = 0_i32;
+        let mut st = 0_i32;
         let mut fin = (nums.len() - 1) as i32;
 
         while st <= fin {

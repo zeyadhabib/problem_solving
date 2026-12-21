@@ -19,7 +19,7 @@ impl Solution {
                 seen2
             })
             .iter()
-            .map(|num| *num)
+            .copied()
             .collect::<Vec<i32>>()
     }
 }

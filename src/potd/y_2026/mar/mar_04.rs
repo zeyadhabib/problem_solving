@@ -7,7 +7,7 @@ impl Solution {
 
         let row_sum = mat
             .iter()
-            .map(|row| row.into_iter().sum::<i32>())
+            .map(|row| row.iter().sum::<i32>())
             .collect::<Vec<i32>>();
         let col_sum = (0..n).fold(vec![0; n], |mut sum, idx| {
             sum[idx] = mat.iter().map(|row| row[idx]).sum::<i32>();

@@ -34,7 +34,7 @@ impl Solution {
 
     pub fn slv (root: Option<Rc<RefCell<TreeNode>>>, freq: Rc<RefCell<Vec<i32>>>) -> i32 {
         match root {
-            None => 0 as i32,
+            None => 0_i32,
             Some (root) => {
                 let root = root.borrow();
                 {

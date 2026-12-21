@@ -21,10 +21,8 @@ impl Solution {
             .map(|idx| {
                 ((0..k)
                     .zip(s.as_bytes().iter().skip(idx * k as usize))
-                    .fold(0 as u8, |sum, (_i, &ch)| {
-                        (sum as u8 % 26 + (ch - 'a' as u8) % 26) % 26 as u8
-                    })
-                    + 'a' as u8) as char
+                    .fold(0_u8, |sum, (_i, &ch)| (sum % 26 + (ch - b'a') % 26) % 26_u8)
+                    + b'a') as char
             })
             .collect::<String>()
     }
@@ -37,8 +35,8 @@ impl Solution {
             .map(|chunck| {
                 (chunck
                     .iter()
-                    .fold(0 as u8, |sum, &ch| (sum % 26 + (ch - 'a' as u8) % 26) % 26)
-                    + 'a' as u8) as char
+                    .fold(0_u8, |sum, &ch| (sum % 26 + (ch - b'a') % 26) % 26)
+                    + b'a') as char
             })
             .collect::<String>()
     }

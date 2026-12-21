@@ -6,6 +6,6 @@ impl Solution {
             return false;
         }
 
-        return (n & (n - 1)) == 0;
+        (n & (n - 1)) == 0
     }
 }

@@ -8,7 +8,7 @@ impl Solution {
         let mut counts = vec![0; n as usize];
         let mut rooms = BinaryHeap::new();
         for i in 0..n as usize {
-            rooms.push(Reverse((0 as usize, i)));
+            rooms.push(Reverse((0_usize, i)));
         }
 
         meetings.sort();

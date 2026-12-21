@@ -17,6 +17,6 @@ impl Solution {
             }
             st.push_back(i);
         }
-        return ans;
+        ans
     }
 }

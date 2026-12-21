@@ -10,10 +10,9 @@ impl Solution {
 
         let first_one = first_one.unwrap();
         let last_one = last_one.unwrap();
-        s[first_one..last_one]
-            .as_bytes()
+        s.as_bytes()[first_one..last_one]
             .iter()
-            .all(|a| *a == '1' as u8)
+            .all(|&byte| byte == b'1')
     }
 }
 
@@ -23,10 +22,10 @@ mod tests {
 
     #[test]
     pub fn test_check_ones_segment() {
-        assert_eq!(Solution::check_ones_segment("".to_string()), false);
-        assert_eq!(Solution::check_ones_segment("1".to_string()), true);
-        assert_eq!(Solution::check_ones_segment("110".to_string()), true);
-        assert_eq!(Solution::check_ones_segment("1001".to_string()), false);
-        assert_eq!(Solution::check_ones_segment("1010101".to_string()), false);
+        assert!(!Solution::check_ones_segment("".to_string()));
+        assert!(Solution::check_ones_segment("1".to_string()));
+        assert!(Solution::check_ones_segment("110".to_string()));
+        assert!(!Solution::check_ones_segment("1001".to_string()));
+        assert!(!Solution::check_ones_segment("1010101".to_string()));
     }
 }

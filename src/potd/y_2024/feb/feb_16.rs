@@ -10,15 +10,15 @@ impl Solution {
                 map.entry(num).and_modify(|e| *e += 1).or_insert(1);
                 map
             })
-            .iter()
-            .map(|(_, f)| *f)
+            .values()
+            .copied()
             .collect::<Vec<i32>>();
         freq.sort();
 
         let mut k = k;
         for (i, num) in freq.iter().enumerate() {
-            if k - *num as i32 >= 0 {
-                k -= *num as i32;
+            if k - *num >= 0 {
+                k -= *num;
             } else {
                 return (freq.len() - i) as i32;
             }

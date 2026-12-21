@@ -19,6 +19,6 @@ impl Solution {
             }
         }
 
-        return "".to_string();
+        "".to_string()
     }
 }

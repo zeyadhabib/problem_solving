@@ -43,7 +43,7 @@ impl Solution {
             freq
         });
 
-        let mut idx = 0 as usize;
+        let mut idx = 0_usize;
 
         arr2.iter().for_each(|num| {
             for _ in 0..freq[*num as usize] {

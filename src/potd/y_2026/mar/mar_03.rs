@@ -5,11 +5,8 @@ impl Solution {
         let mut ans = vec!['0'];
         for _i in 1..n {
             let mut dup = ans.clone();
-            for i in 0..dup.len() {
-                dup[i] = match dup[i] {
-                    '0' => '1',
-                    _ => '0',
-                }
+            for bit in &mut dup {
+                *bit = if *bit == '0' { '1' } else { '0' };
             }
 
             dup.reverse();

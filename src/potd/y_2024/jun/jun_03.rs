@@ -2,8 +2,8 @@ use crate::Solution;
 
 impl Solution {
     pub fn append_characters(s: String, t: String) -> i32 {
-        let mut idx_s = 0 as usize;
-        let mut idx_t = 0 as usize;
+        let mut idx_s = 0_usize;
+        let mut idx_t = 0_usize;
 
         let vec_s = s.as_bytes();
         let vec_t = t.as_bytes();

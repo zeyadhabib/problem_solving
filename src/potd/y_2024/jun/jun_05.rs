@@ -24,7 +24,7 @@ impl Solution {
                 if *included {
                     for _ in 0..(*freq) {
                         let mut r#str = String::new();
-                        r#str.push((idx as u8 + 'a' as u8) as char);
+                        r#str.push((idx as u8 + b'a') as char);
                         result.push(r#str);
                     }
                 }

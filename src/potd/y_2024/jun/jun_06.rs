@@ -4,40 +4,49 @@ use std::collections::BTreeMap;
 
 impl Solution {
     pub fn is_n_straight_hand(hand: Vec<i32>, group_size: i32) -> bool {
-        let mut mp = BTreeMap::new();
-        let group_size = group_size as usize;
-
-        if hand.len() % group_size != 0 {
+        if group_size <= 0 || !hand.len().is_multiple_of(group_size as usize) {
             return false;
         }
 
-        for num in hand {
-            mp.entry(num)
-                .and_modify(|value| {
-                    *value += 1;
-                })
-                .or_insert(1);
+        let mut counts = BTreeMap::new();
+        for card in hand {
+            *counts.entry(card).or_insert(0_usize) += 1;
         }
 
-        let keys = mp.keys().cloned().collect::<Vec<i32>>();
-
-        for num in keys {
-            let freq = mp.get(&num).unwrap().to_owned();
-            if freq == 0 {
+        while let Some((first, needed)) = counts.pop_first() {
+            if needed == 0 {
                 continue;
             }
 
-            for incr in 0..(group_size as i32) {
-                if let Some(next_freq) = mp.get(&(num + incr)) {
-                    if next_freq >= &freq {
-                        mp.entry(num + incr).and_modify(|e| *e -= freq);
-                    }
+            for offset in 1..group_size {
+                let Some(next) = first.checked_add(offset) else {
+                    return false;
+                };
+                match counts.get_mut(&next) {
+                    Some(count) if *count >= needed => *count -= needed,
+                    _ => return false,
                 }
-
-                return false;
             }
         }
 
-        return true;
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn accepts_overlapping_straights_with_repeated_cards() {
+        let hand = vec![1, 2, 3, 2, 3, 4, 1, 2, 3];
+        assert!(Solution::is_n_straight_hand(hand, 3));
+    }
+
+    #[test]
+    fn rejects_missing_or_insufficient_cards() {
+        assert!(!Solution::is_n_straight_hand(vec![1, 2, 4, 5, 6, 7], 3));
+        assert!(!Solution::is_n_straight_hand(vec![1, 1, 2, 2, 3, 4], 3));
+        assert!(!Solution::is_n_straight_hand(vec![i32::MAX; 2], 2));
     }
 }

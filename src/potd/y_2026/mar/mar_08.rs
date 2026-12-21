@@ -8,7 +8,7 @@ impl Solution {
         let mut set = HashSet::new();
         for num in nums {
             let bytes = num.bytes();
-            let int_num = bytes.fold(0, |acc, bit| acc * 2 + (bit - '0' as u8) as i32);
+            let int_num = bytes.fold(0, |acc, bit| acc * 2 + (bit - b'0') as i32);
 
             set.insert(int_num);
         }

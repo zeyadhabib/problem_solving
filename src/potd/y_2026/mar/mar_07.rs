@@ -8,14 +8,14 @@ impl Solution {
             .iter()
             .enumerate()
             .map(|(idx, &val)| (idx % 2) as u8 + val)
-            .filter(|&x| x != '1' as u8)
+            .filter(|&x| x != b'1')
             .count() as i32;
         let mut clear = s
             .as_bytes()
             .iter()
             .enumerate()
             .map(|(idx, &val)| ((idx + 1) % 2) as u8 + val)
-            .filter(|&x| x != '1' as u8)
+            .filter(|&x| x != b'1')
             .count() as i32;
 
         let mut ans = set.min(clear);

@@ -24,7 +24,7 @@ impl Solution {
             f1 = f2;
         }
 
-        return f1;
+        f1
     }
 }
 
@@ -42,11 +42,11 @@ impl Solution {
         beans.sort_unstable();
         let mut min = i64::MAX;
 
-        for i in 0..beans.len() {
-            suffix -= beans[i] as i64;
+        for (i, count) in beans.into_iter().map(i64::from).enumerate() {
+            suffix -= count;
             println!("{prefix} {suffix} {min}");
-            min = min.min(prefix + suffix - (n - i - 1) as i64 * (beans[i] as i64));
-            prefix += beans[i] as i64;
+            min = min.min(prefix + suffix - (n - i - 1) as i64 * count);
+            prefix += count;
         }
 
         min

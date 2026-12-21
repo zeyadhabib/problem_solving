@@ -13,7 +13,7 @@ impl Solution {
             )
             .iter()
             .enumerate()
-            .fold((0, 0 as usize), |(mut ans, mut idx), (num, freq)| {
+            .fold((0, 0_usize), |(mut ans, mut idx), (num, freq)| {
                 for _ in 0..*freq {
                     ans += (heights[idx] != num as i32) as i32;
                     idx += 1;
