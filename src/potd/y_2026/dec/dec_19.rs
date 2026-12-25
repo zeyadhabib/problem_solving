@@ -25,29 +25,29 @@ mod tests {
 
     #[test]
     pub fn test_is_prefix_string() {
-        let s: String = "iloveleetcode".to_string();
-        let words: Vec<String> = vec![
-            "i".to_string(),
-            "love".to_string(),
-            "leetcode".to_string(),
-            "apples".to_string(),
-        ];
+        {
+            let s: String = "iloveleetcode".to_string();
+            let words: Vec<String> = vec![
+                "i".to_string(),
+                "love".to_string(),
+                "leetcode".to_string(),
+                "apples".to_string(),
+            ];
 
-        assert!(Solution::is_prefix_string(s, words));
-    }
+            assert!(Solution::is_prefix_string(s, words));
+        }
 
-    #[test]
-    fn rejects_a_partial_final_word() {
-        let words = vec!["i".to_string(), "love".to_string()];
-        assert!(!Solution::is_prefix_string("ilov".to_string(), words));
-    }
+        {
+            let words = vec!["i".to_string(), "love".to_string()];
+            assert!(!Solution::is_prefix_string("ilov".to_string(), words));
+        }
 
-    #[test]
-    fn matches_multibyte_words() {
-        let words = vec!["caf\u{e9}".to_string(), "shop".to_string()];
-        assert!(Solution::is_prefix_string(
-            "caf\u{e9}shop".to_string(),
-            words
-        ));
+        {
+            let words = vec!["caf\u{e9}".to_string(), "shop".to_string()];
+            assert!(Solution::is_prefix_string(
+                "caf\u{e9}shop".to_string(),
+                words
+            ));
+        }
     }
 }

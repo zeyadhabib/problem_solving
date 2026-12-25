@@ -56,3 +56,30 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_sequential_digits() {
+        {
+            assert_eq!(Solution::sequential_digits(100, 300), vec![123, 234]);
+        }
+    }
+
+    #[test]
+    fn test_can_place_flowers() {
+        {
+            assert!(Solution::can_place_flowers(vec![1, 0, 0, 0, 1], 1));
+        }
+    }
+
+    #[test]
+    fn test_equal_pairs() {
+        {
+            let grid = vec![vec![3, 2, 1], vec![1, 7, 6], vec![2, 7, 7]];
+            assert_eq!(Solution::equal_pairs(grid), 1);
+        }
+    }
+}

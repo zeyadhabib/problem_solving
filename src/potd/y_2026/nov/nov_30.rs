@@ -46,38 +46,39 @@ mod tests {
 
     #[test]
     fn test_get_bill() {
-        let mut cashier = Cashier::new(
-            3,
-            50,
-            vec![1, 2, 3, 4, 5, 6, 7],
-            vec![100, 200, 300, 400, 300, 200, 100],
-        );
-        let orders = [
-            (vec![1, 2], vec![1, 2], 500.0),
-            (vec![3, 7], vec![10, 10], 4000.0),
-            (vec![1, 2, 3, 4, 5, 6, 7], vec![1; 7], 800.0),
-            (vec![4], vec![10], 4000.0),
-            (vec![7, 3], vec![10, 10], 4000.0),
-            (
-                vec![7, 5, 3, 1, 6, 4, 2],
-                vec![10, 10, 10, 9, 9, 9, 7],
-                7350.0,
-            ),
-            (vec![2, 3, 5], vec![5, 3, 2], 2500.0),
-        ];
-        for (index, (products, amounts, expected)) in orders.into_iter().enumerate() {
-            assert_eq!(
-                cashier.get_bill(products, amounts),
-                expected,
-                "order {}",
-                index + 1
+        {
+            let mut cashier = Cashier::new(
+                3,
+                50,
+                vec![1, 2, 3, 4, 5, 6, 7],
+                vec![100, 200, 300, 400, 300, 200, 100],
             );
+            let orders = [
+                (vec![1, 2], vec![1, 2], 500.0),
+                (vec![3, 7], vec![10, 10], 4000.0),
+                (vec![1, 2, 3, 4, 5, 6, 7], vec![1; 7], 800.0),
+                (vec![4], vec![10], 4000.0),
+                (vec![7, 3], vec![10, 10], 4000.0),
+                (
+                    vec![7, 5, 3, 1, 6, 4, 2],
+                    vec![10, 10, 10, 9, 9, 9, 7],
+                    7350.0,
+                ),
+                (vec![2, 3, 5], vec![5, 3, 2], 2500.0),
+            ];
+            for (index, (products, amounts, expected)) in orders.into_iter().enumerate() {
+                assert_eq!(
+                    cashier.get_bill(products, amounts),
+                    expected,
+                    "order {}",
+                    index + 1
+                );
+            }
         }
-    }
 
-    #[test]
-    fn highest_product_id_with_fractional_total() {
-        let mut cashier = Cashier::new(1, 25, vec![200], vec![10]);
-        assert_eq!(cashier.get_bill(vec![200], vec![1]), 7.5);
+        {
+            let mut cashier = Cashier::new(1, 25, vec![200], vec![10]);
+            assert_eq!(cashier.get_bill(vec![200], vec![1]), 7.5);
+        }
     }
 }

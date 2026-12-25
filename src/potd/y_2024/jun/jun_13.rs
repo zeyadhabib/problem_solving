@@ -11,3 +11,15 @@ impl Solution {
             .sum::<i32>()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_min_moves_to_seat() {
+        {
+            assert_eq!(Solution::min_moves_to_seat(vec![3, 1, 5], vec![2, 7, 4]), 4);
+        }
+    }
+}

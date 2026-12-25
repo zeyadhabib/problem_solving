@@ -31,10 +31,23 @@ mod test {
     use super::Solution;
 
     #[test]
-    pub fn largest_number() {
-        let nums = vec![3, 30, 34, 5, 9];
-        assert_eq!(Solution::largest_number(nums), "9534330");
-        let nums = vec![0, 0];
-        assert_eq!(Solution::largest_number(nums), "0");
+    pub fn test_largest_number() {
+        {
+            let nums = vec![3, 30, 34, 5, 9];
+            assert_eq!(Solution::largest_number(nums), "9534330");
+        }
+
+        {
+            let nums = vec![0, 0];
+            assert_eq!(Solution::largest_number(nums), "0");
+        }
+    }
+
+    #[test]
+    fn test_reverse_words() {
+        {
+            let sentence = "  hello   world  ".to_owned();
+            assert_eq!(Solution::reverse_words(sentence), "world hello");
+        }
     }
 }

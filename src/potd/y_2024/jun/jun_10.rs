@@ -37,3 +37,22 @@ impl Solution {
             .sum()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_height_checker_1() {
+        {
+            assert_eq!(Solution::height_checker_1(vec![5, 1, 2, 3, 4]), 5);
+        }
+    }
+
+    #[test]
+    fn test_height_checker() {
+        {
+            assert_eq!(Solution::height_checker(vec![1, 1, 4, 2, 1, 3]), 3);
+        }
+    }
+}

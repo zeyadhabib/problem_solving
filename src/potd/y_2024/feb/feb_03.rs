@@ -37,3 +37,26 @@ impl Solution {
         Solution::solve(ref_mem, arr, 0, n, k as usize)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{Rc, RefCell, Solution};
+
+    #[test]
+    fn test_solve() {
+        {
+            let arr = Rc::new(vec![1, 3, 5, 2]);
+            let n = arr.len();
+            let mem = Rc::new(RefCell::new(vec![-1; n]));
+            assert_eq!(Solution::solve(mem, arr, 1, n, 2), 13);
+        }
+    }
+
+    #[test]
+    fn test_max_sum_after_partitioning() {
+        {
+            let arr = vec![1, 15, 7, 9, 2, 5, 10];
+            assert_eq!(Solution::max_sum_after_partitioning(arr, 3), 84);
+        }
+    }
+}

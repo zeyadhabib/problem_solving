@@ -47,3 +47,19 @@ impl Solution {
             .collect()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_construct_product_matrix() {
+        {
+            let grid = vec![vec![1, 2], vec![3, 4]];
+            assert_eq!(
+                Solution::construct_product_matrix(grid),
+                vec![vec![24, 12], vec![8, 6]]
+            );
+        }
+    }
+}

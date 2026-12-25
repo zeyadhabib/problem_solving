@@ -37,3 +37,22 @@ impl Solution {
         false
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_judge_square_sum_1() {
+        {
+            assert!(Solution::judge_square_sum_1(5));
+        }
+    }
+
+    #[test]
+    fn test_judge_square_sum() {
+        {
+            assert!(Solution::judge_square_sum(13));
+        }
+    }
+}

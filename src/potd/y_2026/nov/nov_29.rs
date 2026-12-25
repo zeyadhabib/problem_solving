@@ -75,17 +75,16 @@ impl Solution {
 
 #[cfg(test)]
 mod tests {
-    use std::assert_eq;
+    use super::Solution;
 
-use super::*;
     #[test]
     fn test_friend_requests() {
-        let n = 3;
-        let restrictions = vec![vec![0, 1]];
-        let requests = vec![vec![0, 2], vec![2, 1]];
-        let res = Solution::friend_requests(n, restrictions, requests);
-        assert_eq!(res, vec![true, false]);
+        {
+            let n = 3;
+            let restrictions = vec![vec![0, 1]];
+            let requests = vec![vec![0, 2], vec![2, 1]];
+            let res = Solution::friend_requests(n, restrictions, requests);
+            assert_eq!(res, vec![true, false]);
+        }
     }
-
 }
-

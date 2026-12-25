@@ -38,3 +38,19 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_insert() {
+        {
+            let intervals = vec![vec![1, 3], vec![6, 9]];
+            assert_eq!(
+                Solution::insert(intervals, vec![2, 5]),
+                vec![vec![1, 5], vec![6, 9]]
+            );
+        }
+    }
+}

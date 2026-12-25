@@ -34,3 +34,23 @@ impl Solution {
         Solution::slv_2(0, n, mem)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{HashMap, Rc, RefCell, Solution};
+
+    #[test]
+    fn test_slv_2() {
+        {
+            let mem = Rc::new(RefCell::new(HashMap::new()));
+            assert_eq!(Solution::slv_2(4, 12, mem), 2);
+        }
+    }
+
+    #[test]
+    fn test_num_squares() {
+        {
+            assert_eq!(Solution::num_squares(12), 3);
+        }
+    }
+}

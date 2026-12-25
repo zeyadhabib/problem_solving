@@ -33,3 +33,18 @@ impl Solution {
         result
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_common_chars() {
+        {
+            let words = vec!["bella".into(), "label".into(), "roller".into()];
+            let mut common = Solution::common_chars(words);
+            common.sort_unstable();
+            assert_eq!(common, vec!["e", "l", "l"]);
+        }
+    }
+}

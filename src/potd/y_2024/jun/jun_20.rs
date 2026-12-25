@@ -32,3 +32,15 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_max_distance() {
+        {
+            assert_eq!(Solution::max_distance(vec![1, 2, 3, 4, 7], 3), 3);
+        }
+    }
+}

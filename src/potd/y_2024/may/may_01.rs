@@ -12,3 +12,15 @@ impl Solution {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_reverse_prefix() {
+        {
+            assert_eq!(Solution::reverse_prefix("abcdefd".into(), 'd'), "dcbaefd");
+        }
+    }
+}

@@ -27,3 +27,16 @@ impl Solution {
         0
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_find_least_num_of_unique_ints() {
+        {
+            let arr = vec![4, 3, 1, 1, 3, 3, 2];
+            assert_eq!(Solution::find_least_num_of_unique_ints(arr, 3), 2);
+        }
+    }
+}

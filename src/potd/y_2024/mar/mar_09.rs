@@ -20,3 +20,15 @@ impl Solution {
         -1
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_get_common() {
+        {
+            assert_eq!(Solution::get_common(vec![1, 2, 3, 6], vec![2, 3, 4, 5]), 2);
+        }
+    }
+}

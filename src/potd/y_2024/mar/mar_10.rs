@@ -60,3 +60,24 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_intersection() {
+        {
+            let mut common = Solution::intersection(vec![4, 9, 5], vec![9, 4, 9, 8, 4]);
+            common.sort_unstable();
+            assert_eq!(common, vec![4, 9]);
+        }
+    }
+
+    #[test]
+    fn test_max_subarray_sum_circular() {
+        {
+            assert_eq!(Solution::max_subarray_sum_circular(vec![5, -3, 5]), 10);
+        }
+    }
+}

@@ -40,3 +40,17 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_largest_divisible_subset() {
+        {
+            let mut subset = Solution::largest_divisible_subset(vec![8, 1, 3, 4, 2]);
+            subset.sort_unstable();
+            assert_eq!(subset, vec![1, 2, 4, 8]);
+        }
+    }
+}

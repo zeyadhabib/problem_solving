@@ -38,3 +38,16 @@ impl Solution {
         result
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_min_days() {
+        {
+            let bloom_day = vec![7, 7, 7, 7, 12, 7, 7];
+            assert_eq!(Solution::min_days(bloom_day, 2, 3), 12);
+        }
+    }
+}

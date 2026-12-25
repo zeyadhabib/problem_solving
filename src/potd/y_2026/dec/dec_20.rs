@@ -45,18 +45,22 @@ mod tests {
     use super::Solution;
 
     #[test]
-    fn handles_repeated_extrema_and_negative_values() {
-        assert_eq!(Solution::sub_array_ranges(vec![1, 3, 3]), 4);
-        assert_eq!(Solution::sub_array_ranges(vec![4, -2, -3, 4, 1]), 59);
-    }
+    fn test_sub_array_ranges() {
+        {
+            assert_eq!(Solution::sub_array_ranges(vec![1, 3, 3]), 4);
+        }
 
-    #[test]
-    fn avoids_overflow_when_only_the_ranges_fit_in_i64() {
-        let mut nums = vec![i32::MAX; 100_000];
-        nums[0] = i32::MIN;
-        assert_eq!(
-            Solution::sub_array_ranges(nums),
-            99_999 * i64::from(u32::MAX)
-        );
+        {
+            assert_eq!(Solution::sub_array_ranges(vec![4, -2, -3, 4, 1]), 59);
+        }
+
+        {
+            let mut nums = vec![i32::MAX; 100_000];
+            nums[0] = i32::MIN;
+            assert_eq!(
+                Solution::sub_array_ranges(nums),
+                99_999 * i64::from(u32::MAX)
+            );
+        }
     }
 }

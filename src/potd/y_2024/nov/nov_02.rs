@@ -23,3 +23,16 @@ impl Solution {
             .0
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_length_of_lis() {
+        {
+            let nums = vec![10, 9, 2, 5, 3, 7, 101, 18];
+            assert_eq!(Solution::length_of_lis(nums), 4);
+        }
+    }
+}

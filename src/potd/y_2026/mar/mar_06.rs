@@ -22,10 +22,24 @@ mod tests {
 
     #[test]
     pub fn test_check_ones_segment() {
-        assert!(!Solution::check_ones_segment("".to_string()));
-        assert!(Solution::check_ones_segment("1".to_string()));
-        assert!(Solution::check_ones_segment("110".to_string()));
-        assert!(!Solution::check_ones_segment("1001".to_string()));
-        assert!(!Solution::check_ones_segment("1010101".to_string()));
+        {
+            assert!(!Solution::check_ones_segment("".to_string()));
+        }
+
+        {
+            assert!(Solution::check_ones_segment("1".to_string()));
+        }
+
+        {
+            assert!(Solution::check_ones_segment("110".to_string()));
+        }
+
+        {
+            assert!(!Solution::check_ones_segment("1001".to_string()));
+        }
+
+        {
+            assert!(!Solution::check_ones_segment("1010101".to_string()));
+        }
     }
 }

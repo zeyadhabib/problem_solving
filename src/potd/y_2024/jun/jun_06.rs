@@ -38,15 +38,22 @@ mod tests {
     use super::Solution;
 
     #[test]
-    fn accepts_overlapping_straights_with_repeated_cards() {
-        let hand = vec![1, 2, 3, 2, 3, 4, 1, 2, 3];
-        assert!(Solution::is_n_straight_hand(hand, 3));
-    }
+    fn test_is_n_straight_hand() {
+        {
+            let hand = vec![1, 2, 3, 2, 3, 4, 1, 2, 3];
+            assert!(Solution::is_n_straight_hand(hand, 3));
+        }
 
-    #[test]
-    fn rejects_missing_or_insufficient_cards() {
-        assert!(!Solution::is_n_straight_hand(vec![1, 2, 4, 5, 6, 7], 3));
-        assert!(!Solution::is_n_straight_hand(vec![1, 1, 2, 2, 3, 4], 3));
-        assert!(!Solution::is_n_straight_hand(vec![i32::MAX; 2], 2));
+        {
+            assert!(!Solution::is_n_straight_hand(vec![1, 2, 4, 5, 6, 7], 3));
+        }
+
+        {
+            assert!(!Solution::is_n_straight_hand(vec![1, 1, 2, 2, 3, 4], 3));
+        }
+
+        {
+            assert!(!Solution::is_n_straight_hand(vec![i32::MAX; 2], 2));
+        }
     }
 }

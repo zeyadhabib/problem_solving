@@ -27,3 +27,15 @@ impl Solution {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_minimum_distance() {
+        {
+            assert_eq!(Solution::minimum_distance(vec![1, 2, 3, 1, 1, 1]), 4);
+        }
+    }
+}

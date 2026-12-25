@@ -26,8 +26,16 @@ mod tests {
 
     #[test]
     pub fn test_min_operations() {
-        assert_eq!(Solution::min_operations("10".to_string()), 0);
-        assert_eq!(Solution::min_operations("0100".to_string()), 1);
-        assert_eq!(Solution::min_operations("1111".to_string()), 2);
+        {
+            assert_eq!(Solution::min_operations("10".to_string()), 0);
+        }
+
+        {
+            assert_eq!(Solution::min_operations("0100".to_string()), 1);
+        }
+
+        {
+            assert_eq!(Solution::min_operations("1111".to_string()), 2);
+        }
     }
 }

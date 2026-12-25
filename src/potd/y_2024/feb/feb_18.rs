@@ -39,3 +39,16 @@ impl Solution {
             .0 as i32
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_most_booked() {
+        {
+            let meetings = vec![vec![1, 20], vec![2, 10], vec![3, 5], vec![4, 9], vec![6, 8]];
+            assert_eq!(Solution::most_booked(3, meetings), 1);
+        }
+    }
+}

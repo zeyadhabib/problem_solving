@@ -22,3 +22,16 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_find_min_arrow_shots() {
+        {
+            let points = vec![vec![10, 16], vec![2, 8], vec![1, 6], vec![7, 12]];
+            assert_eq!(Solution::find_min_arrow_shots(points), 2);
+        }
+    }
+}

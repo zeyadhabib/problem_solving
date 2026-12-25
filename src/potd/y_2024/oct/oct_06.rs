@@ -29,23 +29,29 @@ mod tests {
     use crate::Solution;
 
     #[test]
-    pub fn are_sentences_similar() {
-        let str1 = "CwFfRo H regR".to_owned();
-        let str2 = "CwFfRo regR".to_owned();
+    pub fn test_are_sentences_similar() {
+        {
+            let str1 = "CwFfRo H regR".to_owned();
+            let str2 = "CwFfRo regR".to_owned();
 
-        let res = Solution::are_sentences_similar(str1, str2);
-        assert!(res);
+            let res = Solution::are_sentences_similar(str1, str2);
+            assert!(res);
+        }
 
-        let str1 = "c h p Ny".to_owned();
-        let str2 = "c BDQ r h p Ny".to_owned();
+        {
+            let str1 = "c h p Ny".to_owned();
+            let str2 = "c BDQ r h p Ny".to_owned();
 
-        let res = Solution::are_sentences_similar(str1, str2);
-        assert!(res);
+            let res = Solution::are_sentences_similar(str1, str2);
+            assert!(res);
+        }
 
-        let str1 = "xD iP tqchblXgqvNVdi".to_owned();
-        let str2 = "FmtdCzv Gp YZf UYJ xD iP tqchblXgqvNVdi".to_owned();
+        {
+            let str1 = "xD iP tqchblXgqvNVdi".to_owned();
+            let str2 = "FmtdCzv Gp YZf UYJ xD iP tqchblXgqvNVdi".to_owned();
 
-        let res = Solution::are_sentences_similar(str1, str2);
-        assert!(res);
+            let res = Solution::are_sentences_similar(str1, str2);
+            assert!(res);
+        }
     }
 }

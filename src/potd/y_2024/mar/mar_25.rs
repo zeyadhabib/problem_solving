@@ -14,3 +14,17 @@ impl Solution {
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_find_duplicates() {
+        {
+            let mut duplicates = Solution::find_duplicates(vec![4, 3, 2, 7, 8, 2, 3, 1]);
+            duplicates.sort_unstable();
+            assert_eq!(duplicates, vec![2, 3]);
+        }
+    }
+}

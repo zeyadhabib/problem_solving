@@ -19,9 +19,20 @@ mod tests {
 
     #[test]
     pub fn test_bitwise_complement() {
-        assert_eq!(Solution::bitwise_complement(0), 1);
-        assert_eq!(Solution::bitwise_complement(5), 2);
-        assert_eq!(Solution::bitwise_complement(7), 0);
-        assert_eq!(Solution::bitwise_complement(10), 5);
+        {
+            assert_eq!(Solution::bitwise_complement(0), 1);
+        }
+
+        {
+            assert_eq!(Solution::bitwise_complement(5), 2);
+        }
+
+        {
+            assert_eq!(Solution::bitwise_complement(7), 0);
+        }
+
+        {
+            assert_eq!(Solution::bitwise_complement(10), 5);
+        }
     }
 }

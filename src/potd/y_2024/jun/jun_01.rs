@@ -10,3 +10,15 @@ impl Solution {
         }).1
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_score_of_string() {
+        {
+            assert_eq!(Solution::score_of_string("hello".into()), 13);
+        }
+    }
+}

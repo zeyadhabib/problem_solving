@@ -41,3 +41,29 @@ impl Solution {
             .collect::<String>()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_longest_subarray() {
+        {
+            assert_eq!(Solution::longest_subarray(vec![1, 2, 3, 3, 2, 2]), 2);
+        }
+    }
+
+    #[test]
+    fn test_string_hash_2() {
+        {
+            assert_eq!(Solution::string_hash_2("zzab".into(), 2), "yb");
+        }
+    }
+
+    #[test]
+    fn test_string_hash() {
+        {
+            assert_eq!(Solution::string_hash("abcd".into(), 2), "bf");
+        }
+    }
+}

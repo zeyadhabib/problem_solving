@@ -64,3 +64,38 @@ impl Robot {
         self.to_dir.get(&self.dir[self.idx]).unwrap().clone()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Robot;
+
+    #[test]
+    fn test_step() {
+        {
+            let mut robot = Robot::new(6, 3);
+            robot.step(3);
+            robot.step(4);
+            assert_eq!(robot.get_pos(), vec![5, 2]);
+            assert_eq!(robot.get_dir(), "North");
+        }
+    }
+
+    #[test]
+    fn test_get_pos() {
+        {
+            let mut robot = Robot::new(4, 3);
+            robot.step(17);
+            assert_eq!(robot.get_pos(), vec![1, 2]);
+        }
+    }
+
+    #[test]
+    fn test_get_dir() {
+        {
+            let mut robot = Robot::new(6, 3);
+            assert_eq!(robot.get_dir(), "East");
+            robot.step(14);
+            assert_eq!(robot.get_dir(), "South");
+        }
+    }
+}

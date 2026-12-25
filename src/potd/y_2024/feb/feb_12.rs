@@ -14,3 +14,15 @@ impl Solution {
         }).1
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_majority_element() {
+        {
+            assert_eq!(Solution::majority_element(vec![2, 2, 1, 1, 1, 2, 2]), 2);
+        }
+    }
+}

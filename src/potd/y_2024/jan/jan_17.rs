@@ -17,3 +17,15 @@ impl Solution {
         }).values().all(|num| ff.insert(num))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_unique_occurrences() {
+        {
+            assert!(Solution::unique_occurrences(vec![1, 2, 2, 1, 1, 3]));
+        }
+    }
+}

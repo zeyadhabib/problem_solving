@@ -55,11 +55,13 @@ mod test {
     use crate::Solution;
 
     #[test]
-    pub fn check_inclusion() {
-        let s1 = "abc".to_owned();
-        let s2 = "ccccbbbbaaaa".to_owned();
+    pub fn test_check_inclusion() {
+        {
+            let s1 = "abc".to_owned();
+            let s2 = "ccccbbbbaaaa".to_owned();
 
-        let res = Solution::check_inclusion(s1, s2);
-        assert!(!res);
+            let res = Solution::check_inclusion(s1, s2);
+            assert!(!res);
+        }
     }
 }

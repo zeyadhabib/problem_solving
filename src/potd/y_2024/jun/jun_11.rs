@@ -64,3 +64,32 @@ impl Solution {
         arr1
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_relative_sort_array_1() {
+        {
+            let nums = vec![28, 6, 22, 8, 44, 17];
+            let order = vec![22, 28, 8, 6];
+            assert_eq!(
+                Solution::relative_sort_array_1(nums, order),
+                vec![22, 28, 8, 6, 17, 44]
+            );
+        }
+    }
+
+    #[test]
+    fn test_relative_sort_array() {
+        {
+            let nums = vec![2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19];
+            let order = vec![2, 1, 4, 3, 9, 6];
+            assert_eq!(
+                Solution::relative_sort_array(nums, order),
+                vec![2, 2, 2, 1, 4, 3, 3, 9, 6, 7, 19]
+            );
+        }
+    }
+}

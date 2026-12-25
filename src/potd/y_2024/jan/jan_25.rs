@@ -18,3 +18,18 @@ impl Solution {
         mem.last().unwrap().last().unwrap().to_owned()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_longest_common_subsequence() {
+        {
+            assert_eq!(
+                Solution::longest_common_subsequence("abcde".into(), "ace".into()),
+                3
+            );
+        }
+    }
+}

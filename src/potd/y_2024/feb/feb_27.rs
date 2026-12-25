@@ -44,3 +44,31 @@ impl Solution {
         ans - 1
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{Rc, RefCell, Solution, TreeNode};
+
+    fn tree() -> Option<Rc<RefCell<TreeNode>>> {
+        let node = |val, left, right| Some(Rc::new(RefCell::new(TreeNode { val, left, right })));
+        let leaf = |val| node(val, None, None);
+        node(1, node(2, leaf(4), leaf(5)), leaf(3))
+    }
+
+    #[test]
+    fn test_diameter_of_binary_tree_slv() {
+        {
+            let mut longest_path = 0;
+            let depth = Solution::diameter_of_binary_tree_slv(tree(), &mut longest_path);
+            assert_eq!(depth, 3);
+            assert_eq!(longest_path, 4);
+        }
+    }
+
+    #[test]
+    fn test_diameter_of_binary_tree() {
+        {
+            assert_eq!(Solution::diameter_of_binary_tree(tree()), 3);
+        }
+    }
+}

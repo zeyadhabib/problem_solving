@@ -31,3 +31,15 @@ impl Solution {
         odds + evens
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_count_substrings() {
+        {
+            assert_eq!(Solution::count_substrings("aaa".into()), 6);
+        }
+    }
+}

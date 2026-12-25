@@ -36,3 +36,22 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_find_duplicate_old() {
+        {
+            assert_eq!(Solution::find_duplicate_old(vec![3, 1, 3, 4, 2]), 3);
+        }
+    }
+
+    #[test]
+    fn test_find_duplicate() {
+        {
+            assert_eq!(Solution::find_duplicate(vec![1, 3, 4, 2, 2]), 2);
+        }
+    }
+}

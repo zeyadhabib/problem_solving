@@ -21,3 +21,16 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_find_center() {
+        {
+            let edges = vec![vec![1, 2], vec![2, 3], vec![4, 2]];
+            assert_eq!(Solution::find_center(edges), 2);
+        }
+    }
+}

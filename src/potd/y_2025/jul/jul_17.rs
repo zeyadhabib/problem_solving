@@ -38,6 +38,8 @@ mod tests {
 
     #[test]
     fn test_maximum_length() {
-        assert_eq!(Solution::maximum_length(vec![1, 2, 3, 4, 5], 2), 5);
+        {
+            assert_eq!(Solution::maximum_length(vec![1, 2, 3, 4, 5], 2), 5);
+        }
     }
 }

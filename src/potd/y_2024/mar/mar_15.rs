@@ -20,3 +20,16 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_product_except_self() {
+        {
+            let nums = vec![1, 2, 3, 4];
+            assert_eq!(Solution::product_except_self(nums), vec![24, 12, 8, 6]);
+        }
+    }
+}

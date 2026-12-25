@@ -86,12 +86,56 @@ impl Solution {
     pub fn xor_queries(arr: Vec<i32>, queries: Vec<Vec<i32>>) -> Vec<i32> {
         let n = arr.len();
         let mut lookup = vec![0; n + 1];
-        (1..n).for_each(|idx| {
+        (1..=n).for_each(|idx| {
             lookup[idx] = lookup[idx - 1] ^ arr[idx - 1];
         });
 
         queries.iter().map(|query| {
             lookup[query[0] as usize] ^ lookup[query[1] as usize + 1]
         }).collect::<Vec<_>>()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_max_sliding_window() {
+        {
+            let nums = vec![1, 3, -1, -3, 5, 3, 6, 7];
+            assert_eq!(
+                Solution::max_sliding_window(nums, 3),
+                vec![3, 3, 5, 5, 6, 7]
+            );
+        }
+    }
+
+    #[test]
+    fn test_solve_3() {
+        {
+            let a = vec![4, 1, 1];
+            let b = vec![1, 1, 5];
+            let mut memory = vec![vec![-1; 2]; a.len()];
+            assert_eq!(Solution::solve_3(&a, &b, &mut memory, 0, true), 9);
+        }
+    }
+
+    #[test]
+    fn test_max_energy_boost() {
+        {
+            let a = vec![1, 1, 8];
+            let b = vec![9, 1, 1];
+            assert_eq!(Solution::max_energy_boost(a, b), 17);
+        }
+    }
+
+    #[test]
+    fn test_xor_queries() {
+        {
+            let arr = vec![1, 3, 4, 8];
+            let queries = vec![vec![0, 1], vec![1, 2], vec![0, 3], vec![3, 3]];
+            assert_eq!(Solution::xor_queries(arr, queries), vec![2, 7, 14, 8]);
+        }
     }
 }

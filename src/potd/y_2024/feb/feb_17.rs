@@ -34,3 +34,16 @@ impl Solution {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_furthest_building() {
+        {
+            let heights = vec![4, 2, 7, 6, 9, 14, 12];
+            assert_eq!(Solution::furthest_building(heights, 5, 1), 4);
+        }
+    }
+}

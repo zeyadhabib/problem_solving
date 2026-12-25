@@ -19,3 +19,15 @@ impl Solution {
             .0
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_length_of_lis2() {
+        {
+            assert_eq!(Solution::length_of_lis2(vec![0, 1, 0, 3, 2, 3]), 4);
+        }
+    }
+}

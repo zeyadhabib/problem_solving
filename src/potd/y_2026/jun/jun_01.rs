@@ -12,3 +12,15 @@ impl Solution {
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_minimum_cost() {
+        {
+            assert_eq!(Solution::minimum_cost(vec![6, 5, 7, 9, 2, 2]), 23);
+        }
+    }
+}

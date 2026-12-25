@@ -36,3 +36,29 @@ impl Solution {
         }).collect()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_append_characters() {
+        {
+            assert_eq!(
+                Solution::append_characters("coaching".into(), "coding".into()),
+                4
+            );
+        }
+    }
+
+    #[test]
+    fn test_is_array_special() {
+        {
+            let queries = vec![vec![0, 2], vec![2, 3]];
+            assert_eq!(
+                Solution::is_array_special(vec![4, 3, 1, 6], queries),
+                vec![false, true]
+            );
+        }
+    }
+}

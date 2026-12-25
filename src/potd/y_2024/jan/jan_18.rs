@@ -52,3 +52,22 @@ impl Solution {
         min
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_climb_stairs() {
+        {
+            assert_eq!(Solution::climb_stairs(5), 8);
+        }
+    }
+
+    #[test]
+    fn test_minimum_removal() {
+        {
+            assert_eq!(Solution::minimum_removal(vec![4, 1, 6, 5]), 4);
+        }
+    }
+}

@@ -46,9 +46,20 @@ mod tests {
 
     #[test]
     pub fn test_min_flips() {
-        assert_eq!(Solution::min_flips("0100".to_string()), 1);
-        assert_eq!(Solution::min_flips("1110".to_string()), 1);
-        assert_eq!(Solution::min_flips("111000".to_string()), 2);
-        assert_eq!(Solution::min_flips("01001001101".to_string()), 2);
+        {
+            assert_eq!(Solution::min_flips("0100".to_string()), 1);
+        }
+
+        {
+            assert_eq!(Solution::min_flips("1110".to_string()), 1);
+        }
+
+        {
+            assert_eq!(Solution::min_flips("111000".to_string()), 2);
+        }
+
+        {
+            assert_eq!(Solution::min_flips("01001001101".to_string()), 2);
+        }
     }
 }

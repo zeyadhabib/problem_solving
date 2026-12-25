@@ -22,3 +22,16 @@ impl Solution {
         "".to_string()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_first_palindrome() {
+        {
+            let words = vec!["car".into(), "ada".into(), "racecar".into()];
+            assert_eq!(Solution::first_palindrome(words), "ada");
+        }
+    }
+}

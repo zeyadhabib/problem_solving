@@ -44,3 +44,29 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_divide_array() {
+        run_divide_array_cases(Solution::divide_array);
+    }
+
+    #[test]
+    fn test_divide_array_dup() {
+        run_divide_array_cases(Solution::divide_array_dup);
+    }
+
+    fn run_divide_array_cases(divide_array: fn(Vec<i32>, i32) -> Vec<Vec<i32>>) {
+        {
+            let mut groups = divide_array(vec![3, 8, 1, 7, 9, 2], 2);
+            for group in &mut groups {
+                group.sort_unstable();
+            }
+            groups.sort_unstable();
+            assert_eq!(groups, vec![vec![1, 2, 3], vec![7, 8, 9]]);
+        }
+    }
+}

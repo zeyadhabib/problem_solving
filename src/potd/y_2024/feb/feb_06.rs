@@ -24,3 +24,25 @@ impl Solution {
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_group_anagrams() {
+        {
+            let words = ["eat", "tea", "tan", "ate", "nat", "bat"];
+            let mut groups =
+                Solution::group_anagrams(words.into_iter().map(String::from).collect());
+            for group in &mut groups {
+                group.sort_unstable();
+            }
+            groups.sort_unstable();
+            assert_eq!(
+                groups,
+                vec![vec!["ate", "eat", "tea"], vec!["bat"], vec!["nat", "tan"]]
+            );
+        }
+    }
+}

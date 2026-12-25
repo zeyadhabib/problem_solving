@@ -50,3 +50,26 @@ impl Solution {
             .collect::<Vec<_>>()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_uncommon_from_sentences_1() {
+        run_uncommon_from_sentences_cases(Solution::uncommon_from_sentences_1);
+    }
+
+    #[test]
+    fn test_uncommon_from_sentences() {
+        run_uncommon_from_sentences_cases(Solution::uncommon_from_sentences);
+    }
+
+    fn run_uncommon_from_sentences_cases(uncommon: fn(String, String) -> Vec<String>) {
+        {
+            let mut words = uncommon("this apple is sweet".into(), "this apple is sour".into());
+            words.sort_unstable();
+            assert_eq!(words, vec!["sour", "sweet"]);
+        }
+    }
+}

@@ -21,9 +21,11 @@ mod test {
     use super::*;
 
     #[test]
-    pub fn is_circular_sentence() {
-        let sentence = String::from("leetcode exercises sound delightful");
-        let res = Solution::is_circular_sentence(sentence);
-        assert!(res);
+    pub fn test_is_circular_sentence() {
+        {
+            let sentence = String::from("leetcode exercises sound delightful");
+            let res = Solution::is_circular_sentence(sentence);
+            assert!(res);
+        }
     }
 }

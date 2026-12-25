@@ -41,9 +41,8 @@ impl Solution {
 
 #[cfg(test)]
 mod tests {
-    use std::assert_eq;
+    use super::Solution;
 
-    use super::*;
     #[test]
     fn test_nth_ugly_number() {
         {
@@ -69,14 +68,16 @@ mod tests {
             let c: i32 = 13;
             assert_eq!(Solution::nth_ugly_number(n, a, b, c), 10);
         }
-    }
 
-    #[test]
-    fn handles_large_intermediate_values() {
-        assert_eq!(Solution::nth_ugly_number(2, 65_536, 65_537, 65_536), 65_537);
-        assert_eq!(
-            Solution::nth_ugly_number(1_000_000_000, 2, 2, 2),
-            2_000_000_000
-        );
+        {
+            assert_eq!(Solution::nth_ugly_number(2, 65_536, 65_537, 65_536), 65_537);
+        }
+
+        {
+            assert_eq!(
+                Solution::nth_ugly_number(1_000_000_000, 2, 2, 2),
+                2_000_000_000
+            );
+        }
     }
 }

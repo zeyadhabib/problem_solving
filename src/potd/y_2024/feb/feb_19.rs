@@ -9,3 +9,15 @@ impl Solution {
         (n & (n - 1)) == 0
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_is_power_of_two() {
+        {
+            assert!(Solution::is_power_of_two(16));
+        }
+    }
+}

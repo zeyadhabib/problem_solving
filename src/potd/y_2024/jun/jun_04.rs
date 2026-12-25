@@ -20,3 +20,15 @@ impl Solution {
             .1
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_longest_palindrome() {
+        {
+            assert_eq!(Solution::longest_palindrome("abccccdd".into()), 7);
+        }
+    }
+}

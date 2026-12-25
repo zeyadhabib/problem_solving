@@ -19,3 +19,16 @@ impl Solution {
         solution
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_rearrange_array() {
+        {
+            let nums = vec![3, 1, -2, -5, 2, -4];
+            assert_eq!(Solution::rearrange_array(nums), vec![3, -2, 1, -5, 2, -4]);
+        }
+    }
+}

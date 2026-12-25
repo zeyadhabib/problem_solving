@@ -40,3 +40,25 @@ impl Solution {
         a + b - c
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_num_sub() {
+        {
+            assert_eq!(Solution::num_sub("0110111".into()), 9);
+        }
+    }
+
+    #[test]
+    fn test_maximize_expression_of_three() {
+        {
+            assert_eq!(
+                Solution::maximize_expression_of_three(vec![-2, 0, 5, 3]),
+                10
+            );
+        }
+    }
+}

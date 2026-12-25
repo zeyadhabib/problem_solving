@@ -11,10 +11,25 @@ impl Solution {
         (0..customers.len())
             .fold((total, total), |(mut sum, ans), idx| {
                 sum += customers.get(idx).unwrap_or(&0) * grumpy.get(idx).unwrap_or(&0);
-                sum -= customers.get(idx - minutes as usize).unwrap_or(&0)
-                    * grumpy.get(idx - minutes as usize).unwrap_or(&0);
+                if let Some(prev) = idx.checked_sub(minutes as usize) {
+                    sum -= customers[prev] * grumpy[prev];
+                }
                 (sum, ans.max(sum))
             })
             .1
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_max_satisfied() {
+        {
+            let customers = vec![1, 0, 1, 2, 1, 1, 7, 5];
+            let grumpy = vec![0, 1, 0, 1, 0, 1, 0, 1];
+            assert_eq!(Solution::max_satisfied(customers, grumpy, 3), 16);
+        }
     }
 }

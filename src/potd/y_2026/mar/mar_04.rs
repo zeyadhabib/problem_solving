@@ -34,10 +34,14 @@ mod tests {
 
     #[test]
     pub fn test_num_special() {
-        let mat_1 = vec![vec![1, 0, 0], vec![0, 0, 1], vec![1, 0, 0]];
-        let mat_2 = vec![vec![1, 0, 0], vec![0, 1, 0], vec![0, 0, 1]];
+        {
+            let mat = vec![vec![1, 0, 0], vec![0, 0, 1], vec![1, 0, 0]];
+            assert_eq!(Solution::num_special(mat), 1);
+        }
 
-        assert_eq!(Solution::num_special(mat_1), 1);
-        assert_eq!(Solution::num_special(mat_2), 3);
+        {
+            let mat = vec![vec![1, 0, 0], vec![0, 1, 0], vec![0, 0, 1]];
+            assert_eq!(Solution::num_special(mat), 3);
+        }
     }
 }

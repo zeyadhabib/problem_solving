@@ -32,19 +32,22 @@ mod tests {
 
     #[test]
     fn test_frequency_sort() {
-        // Test case 1
-        let s1 = String::from("tree");
-        let expected1 = String::from("eert");
-        assert_eq!(Solution::frequency_sort(s1), expected1);
+        {
+            let s = String::from("tree");
+            let expected = String::from("eert");
+            assert_eq!(Solution::frequency_sort(s), expected);
+        }
 
-        // Test case 2
-        let s2 = String::from("cccaaa");
-        let expected2 = String::from("aaaccc");
-        assert_eq!(Solution::frequency_sort(s2), expected2);
+        {
+            let s = String::from("cccaaa");
+            let expected = String::from("aaaccc");
+            assert_eq!(Solution::frequency_sort(s), expected);
+        }
 
-        // Test case 3
-        let s3 = String::from("Aabb");
-        let expected3 = String::from("bbAa");
-        assert_eq!(Solution::frequency_sort(s3), expected3);
+        {
+            let s = String::from("Aabb");
+            let expected = String::from("bbAa");
+            assert_eq!(Solution::frequency_sort(s), expected);
+        }
     }
 }

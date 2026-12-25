@@ -16,3 +16,16 @@ impl Solution {
         -1
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_largest_perimeter() {
+        {
+            let nums = vec![1, 12, 1, 2, 5, 50, 3];
+            assert_eq!(Solution::largest_perimeter(nums), 12);
+        }
+    }
+}

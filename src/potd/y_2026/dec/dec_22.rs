@@ -70,33 +70,60 @@ mod tests {
         let leaf = |val| node(val, None, None);
         let small_tree = || node(2, leaf(1), leaf(3));
 
-        assert_eq!(Solution::split_bst(None, 2), vec![None, None]);
-        assert_eq!(
-            Solution::split_bst(small_tree(), 0),
-            vec![None, small_tree()]
-        );
-        assert_eq!(
-            Solution::split_bst(small_tree(), 3),
-            vec![small_tree(), None]
-        );
+        {
+            assert_eq!(Solution::split_bst(None, 2), vec![None, None]);
+        }
 
-        let left = node(2, leaf(1), node(4, leaf(3), None));
-        let root = node(5, left, leaf(6));
-        assert_eq!(
-            Solution::split_bst(root, 3),
-            vec![small_tree(), node(5, leaf(4), leaf(6))]
-        );
+        {
+            assert_eq!(
+                Solution::split_bst(small_tree(), 0),
+                vec![None, small_tree()]
+            );
+        }
+
+        {
+            assert_eq!(
+                Solution::split_bst(small_tree(), 3),
+                vec![small_tree(), None]
+            );
+        }
+
+        {
+            let left = node(2, leaf(1), node(4, leaf(3), None));
+            let root = node(5, left, leaf(6));
+            assert_eq!(
+                Solution::split_bst(root, 3),
+                vec![small_tree(), node(5, leaf(4), leaf(6))]
+            );
+        }
     }
 
     #[test]
     fn test_min_deletion() {
-        assert_eq!(Solution::min_deletion("abzzz".into(), 1), 2);
-        assert_eq!(Solution::min_deletion("aaabbccd".into(), 2), 3);
-        assert_eq!(Solution::min_deletion("aabb".into(), 3), 0);
-        assert_eq!(Solution::min_deletion("aabc".into(), 0), 4);
-
         let alphabet = "abcdefghijklmnopqrstuvwxyz";
-        assert_eq!(Solution::min_deletion(alphabet.into(), 25), 1);
-        assert_eq!(Solution::min_deletion(alphabet.into(), 26), 0);
+
+        {
+            assert_eq!(Solution::min_deletion("abzzz".into(), 1), 2);
+        }
+
+        {
+            assert_eq!(Solution::min_deletion("aaabbccd".into(), 2), 3);
+        }
+
+        {
+            assert_eq!(Solution::min_deletion("aabb".into(), 3), 0);
+        }
+
+        {
+            assert_eq!(Solution::min_deletion("aabc".into(), 0), 4);
+        }
+
+        {
+            assert_eq!(Solution::min_deletion(alphabet.into(), 25), 1);
+        }
+
+        {
+            assert_eq!(Solution::min_deletion(alphabet.into(), 26), 0);
+        }
     }
 }

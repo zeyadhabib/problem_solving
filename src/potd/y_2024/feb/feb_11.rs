@@ -97,3 +97,34 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{Ctx, Rc, RefCell, Solution};
+
+    #[test]
+    fn test_slv_3() {
+        {
+            let grid = Rc::new(vec![vec![1, 2, 3], vec![4, 6, 5]]);
+            let mem = Rc::new(RefCell::new(vec![vec![vec![-1; 3]; 3]; 2]));
+            assert_eq!(Solution::slv_3(1, 1, 1, Ctx(2, 3, mem, grid)), 6);
+        }
+    }
+
+    #[test]
+    fn test_cherry_pickup_old() {
+        run_cherry_pickup_cases(Solution::cherry_pickup_old);
+    }
+
+    #[test]
+    fn test_cherry_pickup() {
+        run_cherry_pickup_cases(Solution::cherry_pickup);
+    }
+
+    fn run_cherry_pickup_cases(cherry_pickup: fn(Vec<Vec<i32>>) -> i32) {
+        {
+            let grid = vec![vec![3, 1, 1], vec![2, 5, 1], vec![1, 5, 5], vec![2, 1, 1]];
+            assert_eq!(cherry_pickup(grid), 24);
+        }
+    }
+}

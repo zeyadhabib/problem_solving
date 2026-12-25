@@ -37,3 +37,21 @@ impl Solution {
         total_profit
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_max_profit_assignment() {
+        {
+            let difficulty = vec![2, 4, 6, 8, 10];
+            let profit = vec![10, 20, 30, 40, 50];
+            let workers = vec![4, 5, 6, 7];
+            assert_eq!(
+                Solution::max_profit_assignment(difficulty, profit, workers),
+                100
+            );
+        }
+    }
+}

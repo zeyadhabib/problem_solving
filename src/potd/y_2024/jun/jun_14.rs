@@ -14,3 +14,16 @@ impl Solution {
         })
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_min_increment_for_unique() {
+        {
+            let nums = vec![3, 2, 1, 2, 1, 7];
+            assert_eq!(Solution::min_increment_for_unique(nums), 6);
+        }
+    }
+}

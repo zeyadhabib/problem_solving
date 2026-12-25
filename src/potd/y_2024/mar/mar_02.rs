@@ -41,3 +41,16 @@ impl Solution {
         ans
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Solution;
+
+    #[test]
+    fn test_sorted_squares() {
+        {
+            let nums = vec![-4, -1, 0, 3, 10];
+            assert_eq!(Solution::sorted_squares(nums), vec![0, 1, 9, 16, 100]);
+        }
+    }
+}

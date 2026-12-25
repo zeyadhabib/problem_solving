@@ -52,3 +52,19 @@ impl Solution {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{Rc, RefCell, Solution, TreeNode};
+
+    #[test]
+    fn test_find_distance() {
+        {
+            let node =
+                |val, left, right| Some(Rc::new(RefCell::new(TreeNode { val, left, right })));
+            let leaf = |val| node(val, None, None);
+            let root = node(1, node(2, leaf(4), leaf(5)), leaf(3));
+            assert_eq!(Solution::find_distance(root, 4, 3), 3);
+        }
+    }
+}
