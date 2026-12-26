@@ -35,6 +35,28 @@ impl Solution {
     }
 }
 
+use std::collections::BinaryHeap;
+
+impl Solution {
+    pub fn find_closest_elements(arr: Vec<i32>, k: i32, x: i32) -> Vec<i32> {
+        let mut pq = BinaryHeap::new();
+        for num in arr {
+            let distance = num.abs_diff(x);
+            let candidate = (distance, num);
+            if pq.len() < k as usize {
+                pq.push(candidate);
+            } else if pq.peek().is_some_and(|&top| candidate < top) {
+                pq.pop();
+                pq.push(candidate);
+            }
+        }
+
+        let mut result: Vec<_> = pq.into_iter().map(|(_, num)| num).collect();
+        result.sort_unstable();
+        result
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::Solution;
@@ -69,6 +91,19 @@ mod tests {
 
         {
             assert_eq!(toggle(vec![127, 100, 64, 63, 1]), vec![1, 63, 64, 100, 127]);
+        }
+    }
+
+    #[test]
+    fn test_find_closest_elements() {
+        {
+            let result = Solution::find_closest_elements(vec![1, 2, 3, 4, 5], 4, 3);
+            assert_eq!(result, vec![1, 2, 3, 4]);
+        }
+
+        {
+            let result = Solution::find_closest_elements(vec![1, 1, 2, 3, 4, 5], 4, -1);
+            assert_eq!(result, vec![1, 1, 2, 3]);
         }
     }
 }
