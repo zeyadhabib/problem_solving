@@ -21,10 +21,8 @@ impl Solution {
         let range = (k - 1)..(nums.len() as i32);
         let iter = nums.iter().skip((k - 1) as usize);
         for (i, &elem) in range.zip(iter) {
-            if let Some(&(idx, _val)) = deq.front() {
-                if idx == i - k {
-                    deq.pop_front();
-                }
+            if deq.front().is_some_and(|&(idx, _)| idx == i - k) {
+                deq.pop_front();
             }
 
             while let Some(&(_idx, val)) = deq.back() {
